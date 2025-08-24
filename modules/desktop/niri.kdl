@@ -167,6 +167,14 @@ layer-rule {
 	place-within-backdrop true
 }
 
+layer-rule {
+	match namespace="launcher"
+	background-effect {
+		xray false
+		blur true
+	}
+}
+
 // nix run pkgs#wev to find key name
 binds {
 	Mod+Shift+Slash { show-hotkey-overlay; }

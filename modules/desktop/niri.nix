@@ -40,7 +40,7 @@ in {
 		services.playerctld.enable = true;
 		
 		environment.systemPackages = with pkgs; [
-			fuzzel
+			configured.fuzzel
 			mako
 			xwayland-satellite
 			swaylock

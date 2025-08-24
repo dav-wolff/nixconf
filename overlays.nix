@@ -93,6 +93,7 @@ in {
 				shell = final.configured.nushell;
 			};
 			nushell = wrapper ./wrappedPackages/nushell.nix {};
+			fuzzel = wrapper ./wrappedPackages/fuzzel.nix {};
 			zellij = wrapper ./wrappedPackages/zellij.nix {};
 			jujutsu = wrapper ./wrappedPackages/jujutsu.nix {};
 			
