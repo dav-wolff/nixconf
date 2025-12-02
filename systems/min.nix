@@ -72,5 +72,10 @@
 		};
 		
 		linky.enable = true;
+		
+		speedtest = {
+			enable = true;
+			extraServers = ["dav.dev"];
+		};
 	};
 }

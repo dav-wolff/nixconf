@@ -63,6 +63,11 @@
 			remoteMachineLearningHost = "max";
 		};
 		
+		speedtest = {
+			enable = true;
+			extraServers = ["min.dav.dev"];
+		};
+		
 		# solitaire.web = true;
 		vault.enable = true;
 		vaultwarden.enable = true;

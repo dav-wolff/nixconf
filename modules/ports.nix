@@ -22,6 +22,7 @@ let
 		qui = 10011;
 		yamtrack = 10020;
 		homeAssistant = 10040;
+		librespeed = 10050;
 	};
 in {
 	options.ports = with lib; mkOption {
