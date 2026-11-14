@@ -741,11 +741,11 @@
     },
     "nixpkgs-yamtrack": {
       "locked": {
-        "lastModified": 1793090964,
-        "narHash": "sha256-1U2Xr0gtDN0NIwER64BbY+Jdi3yBruHDb1idSraFq9s=",
+        "lastModified": 1794657660,
+        "narHash": "sha256-WG6h9Ni4CyN2XoCITpFfQ48wJtmBvdCEhaLFWO5PYig=",
         "owner": "dav-wolff",
         "repo": "nixpkgs",
-        "rev": "9ed60ce305d8f043aaaddc75c5dcfdfe49d40e78",
+        "rev": "df63c881c3c8c932fe62100f530775a36baf3a9e",
         "type": "github"
       },
       "original": {
