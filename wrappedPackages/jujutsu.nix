@@ -19,8 +19,8 @@ wrapperModules.jujutsu.apply {
 			backend = "gpg";
 			backends.gpg.allow-expired-keys = false;
 		};
-		git = {
-			sign-on-push = true;
+		revsets = {
+			git-sign-on-push = "~signed() & mine()";
 		};
 	};
 }
