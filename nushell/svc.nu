@@ -1,6 +1,8 @@
 module commands {
 	def services []: nothing -> list {
-		[@services@]
+		[
+			#@services@
+		]
 	}
 	
 	def unit-flags [

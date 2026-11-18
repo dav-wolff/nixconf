@@ -18,14 +18,18 @@ wrapperModules.nushell.apply (let
 	
 	scriptPlaceholders = {
 		services = "${servicesToCompletions systemd-services ""}\n${servicesToCompletions systemd-user-services "%"}";
+		sourceScripts = lib.pipe staticScripts [
+			builtins.attrNames
+			(lib.concatMapStringsSep "\n" (name: "source ${name}"))
+		];
 	};
 	
 	replacePlaceholders = let
-		from = map (name: "@${name}@") (builtins.attrNames scriptPlaceholders);
+		from = map (name: "#@${name}@") (builtins.attrNames scriptPlaceholders);
 		to = builtins.attrValues scriptPlaceholders;
 	in builtins.replaceStrings from to;
 	
-	staticScripts = lib.pipe ./nushell [
+	staticScripts = lib.pipe ../nushell [
 		lib.filesystem.listFilesRecursive
 		(map (file: rec {
 			name = lib.pipe file [
@@ -40,7 +44,6 @@ wrapperModules.nushell.apply (let
 			];
 		}))
 		builtins.listToAttrs
-		(scripts: removeAttrs scripts ["nushell.nu"])
 	];
 	
 	includeScripts = pkgs.runCommandLocal "nushell-scripts" {
@@ -67,7 +70,7 @@ wrapperModules.nushell.apply (let
 in {
 	inherit pkgs;
 	
-	"config.nu".content = builtins.readFile ./nushell/nushell.nu;
+	"config.nu".content = replacePlaceholders (builtins.readFile ./nushell.nu);
 	
 	flags = {
 		"--plugin-config" = "${nushellPlugins}";

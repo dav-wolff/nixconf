@@ -18,9 +18,7 @@ $env.config.hooks.display_output = "table -o"
 alias nd = nix develop -c nu
 alias ns = nix shell
 
-source log.nu
-source show-cmd.nu
-source svc.nu
+#@sourceScripts@
 
 $env.PROMPT_COMMAND = {||
 	mut prompt = ""
