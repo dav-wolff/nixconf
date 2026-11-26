@@ -131,6 +131,8 @@ in {
 			};
 			
 			modules.immich.remoteMachineLearning = false;
+			
+			systemd.services.immich-server.path = [pkgs.restic];
 		}))
 		(lib.mkIf cfg.remoteMachineLearning {
 			modules.firewall.localAllowedTCPPorts = [ports.immichMachineLearning];
