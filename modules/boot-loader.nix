@@ -14,20 +14,10 @@ in {
 			# deus_ex https://raw.githubusercontent.com/adi1090x/files/master/plymouth-themes/previews/25.gif
 			# square_hud https://raw.githubusercontent.com/adi1090x/files/master/plymouth-themes/previews/75.gif
 		};
-		useGrub = lib.mkOption {
-			default = false;
-			type = lib.types.bool;
-		};
 	};
 	
 	config = lib.mkIf cfg.enable (lib.mkMerge [
-		(lib.mkIf cfg.useGrub {
-			boot.loader.grub = lib.mkIf cfg.useGrub {
-				enable = true;
-				device = "/dev/sda";
-			};
-		})
-		(lib.mkIf (!cfg.useGrub) {
+		{
 			boot.loader = {
 				systemd-boot.enable = true;
 				efi = {
@@ -35,7 +25,7 @@ in {
 					efiSysMountPoint = "/boot/efi";
 				};
 			};
-		})
+		}
 		(lib.mkIf (cfg.theme != null) {
 			boot = {
 				plymouth = lib.mkIf (cfg.theme != null) {

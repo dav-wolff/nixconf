@@ -17,16 +17,13 @@
 		};
 	};
 	
-	boot.kernelParams = [
-		"panic=30"
-	];
+	boot.loader.grub = {
+		enable = true;
+		device = "/dev/disk/by-id/usb-WDC_WD50_00LPVX-22V0TT0_012345678994-0:0";
+		extraGrubInstallArgs = ["--disk-module=native"];
+	};
 	
 	modules = {
-		bootLoader = {
-			enable = true;
-			useGrub = true;
-		};
-		
 		networking = {
 			enable = true;
 			useNetworkd = true;

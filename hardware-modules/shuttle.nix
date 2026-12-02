@@ -3,13 +3,13 @@
 {
 	imports = ["${modulesPath}/installer/scan/not-detected.nix"];
 	
-	boot.initrd.availableKernelModules = [ "uhci_hcd" "ehci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" "sr_mod" "sdhci_pci" ];
+	boot.initrd.availableKernelModules = [ "uhci_hcd" "ehci_pci" "ata_piix" "uas" "usb_storage" "usbhid" "sd_mod" "sr_mod" "sdhci_pci" ];
 	boot.initrd.kernelModules = [ ];
 	boot.kernelModules = [ ];
 	boot.extraModulePackages = [ ];
 	
 	fileSystems."/" = {
-		device = "/dev/disk/by-label/nixos";
+		device = "/dev/disk/by-uuid/fc9df832-b3dd-41e8-a507-f51ef2cb24eb";
 		fsType = "ext4";
 	};
 	
@@ -61,7 +61,7 @@
 	modules.torrent.volume = "/vol/torrent";
 	
 	swapDevices = [{
-		device = "/dev/disk/by-label/swap";
+		device = "/dev/disk/by-uuid/c5bf998c-d9c1-4e5b-8f50-428f3169ec96";
 	}];
 	
 	# Enables DHCP on each ethernet and wireless interface. In case of scripted networking
