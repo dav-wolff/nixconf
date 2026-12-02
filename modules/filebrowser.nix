@@ -18,7 +18,7 @@ in {
 		filebrowserConfig = json.generate "filebrowser-quantum-config.yaml" {
 			server = {
 				port = ports.filebrowser-quantum;
-				database = "${home}/database.db";
+				database = "${home}/database.sqlite";
 				sources = [
 					{
 						path = "${cfg.volume}/users";
