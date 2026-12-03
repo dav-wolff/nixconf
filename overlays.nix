@@ -6,7 +6,7 @@ let
 	# nixpkgs-pinned = [pinned-packages];
 	pinnedPackages = {
 		# update immich less often to avoid expensive rebuild
-		nixpkgs-immich = ["immich" "immich-machine-learning" "immich-cli"];
+		nixpkgs-immich = ["immich" "immich-ml" "immich-machine-learning" "immich-cli"];
 		# security update for nginx
 		nixpkgs-nginx = ["nginx" "nginxMainline" "nginxStable"];
 	};

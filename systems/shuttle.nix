@@ -82,7 +82,7 @@
 		
 		# shuttle's cpu doesn't support x86_64-v2
 		nix.overlays = [(final: prev: {
-			immich-machine-learning = prev.immich-machine-learning.override {
+			immich-ml = prev.immich-ml.override {
 				python3 = final.python3.override {
 					packageOverrides = finalPy: prevPy: {
 						numpy = prevPy.numpy.overrideAttrs (prevAttrs: {
@@ -91,6 +91,8 @@
 					};
 				};
 			};
+			# make sure alias doesn't point to old version, not sure if this is necessary
+			immich-machine-learning = final.immich-ml;
 		})];
 	};
 }
