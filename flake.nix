@@ -6,6 +6,7 @@
 		nixpkgs-immich.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 		nixpkgs-yamtrack.url = "github:dav-wolff/nixpkgs/yamtrack-stable";
 		nixpkgs-nginx.url = "github:NixOS/nixpkgs/master";
+		nixpkgs-postgresql.url = "github:NixOS/nixpkgs/1d060086d60cb76a40cf37109f979d88a5bd6396";
 		flake-utils.url = "github:numtide/flake-utils";
 		agenix.url = "github:ryantm/agenix";
 		nixos-hardware.url = "github:NixOS/nixos-hardware";

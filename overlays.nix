@@ -9,6 +9,27 @@ let
 		nixpkgs-immich = ["immich" "immich-ml" "immich-machine-learning" "immich-cli"];
 		# security update for nginx
 		nixpkgs-nginx = ["nginx" "nginxMainline" "nginxStable"];
+		# debug postgresql crashes
+		nixpkgs-postgresql = [
+			"postgresql"
+			"postgresql_15"
+			"postgresql_16"
+			"postgresql_17"
+			"postgresql_18"
+			"postgresql_19"
+			"postgresql_jit"
+			"postgresql_15_jit"
+			"postgresql_16_jit"
+			"postgresql_17_jit"
+			"postgresql_18_jit"
+			"postgresql_19_jit"
+			"postgresqlPackages"
+			"postgresql15Packages"
+			"postgresql16Packages"
+			"postgresql17Packages"
+			"postgresql18Packages"
+			"postgresql19Packages"
+		];
 	};
 in {
 	pinnedPackages = final: prev: lib.concatMapAttrs (input: packages:
