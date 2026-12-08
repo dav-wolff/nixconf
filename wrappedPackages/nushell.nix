@@ -62,9 +62,9 @@ wrapperModules.nushell.apply (let
 	'';
 	
 	nushellPlugins = pkgs.runCommand "nushell-plugins" {} ''
+		# plugin add ${lib.getExe pkgs.nushellPlugins.desktop_notifications}
 		${lib.getExe pkgs.nushell} --plugin-config $out -c "
-			plugin add ${lib.getExe pkgs.nushellPlugins.desktop_notifications}
-			plugin add ${lib.getExe pkgs.nushellPlugins.port_extension}
+			plugin add ${lib.getExe pkgs.nushellPlugins.skim}
 		"
 	'';
 in {
