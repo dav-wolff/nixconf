@@ -6,7 +6,10 @@ in {
 	options.modules.niri.enable = lib.mkEnableOption "niri";
 	
 	config = lib.mkIf cfg.enable {
-		programs.niri.enable = true;
+		programs.niri = {
+			enable = true;
+			useNautilus = false;
+		};
 		environment.etc."niri/config.kdl" = {
 			source = pkgs.writeText "niri-config.kdl" (builtins.readFile ./niri.kdl);
 			mode = "644";

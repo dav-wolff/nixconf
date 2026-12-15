@@ -36,6 +36,26 @@ in {
 		programs.kdeconnect.enable = true;
 		programs.localsend.enable = true;
 		
+		environment.systemPackages = with pkgs; [
+			luciole
+		];
+		
+		xdg.portal = {
+			extraPortals = [
+				pkgs.luciole
+				pkgs.xdg-desktop-portal-gtk
+			];
+			config = {
+				common = {
+					default = ["gtk"];
+					"org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
+				};
+				niri = {
+					"org.freedesktop.impl.portal.FileChooser" = lib.mkForce ["luciole" "gtk"];
+				};
+			};
+		};
+		
 		users.users.dav.packages = with pkgs; [
 			firefox
 			kdePackages.kate

@@ -72,6 +72,11 @@ layout {
 	}
 }
 
+blur {
+	passes 2
+	offset 1.2
+}
+
 overview {
 	zoom 0.25
 }
@@ -98,11 +103,24 @@ window-rule {
 	focus-ring {
 		off
 	}
+	shadow {
+		on
+	}
+	background-effect {
+		xray true
+		blur true
+	}
 }
 
-layer-rule {
-	match namespace="overlay-wallpaper"
-	place-within-backdrop true
+window-rule {
+	match app-id="^dev.noctalia.luciole$"
+	match app-id="^dev.noctalia.luciole-chooser$"
+	opacity 1.0
+}
+
+window-rule {
+	match app-id="^dev.noctalia.luciole-chooser$"
+	open-floating true
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
@@ -142,6 +160,11 @@ window-rule {
 	open-focused false
 	open-floating true
 	default-floating-position x=40 y=40 relative-to="top-right"
+}
+
+layer-rule {
+	match namespace="overlay-wallpaper"
+	place-within-backdrop true
 }
 
 // nix run pkgs#wev to find key name
