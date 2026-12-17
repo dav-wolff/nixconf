@@ -19,7 +19,7 @@
 	
 	boot.loader.grub = {
 		enable = true;
-		device = "/dev/disk/by-id/usb-WDC_WD50_00LPVX-22V0TT0_012345678994-0:0";
+		device = "/dev/sda";
 		extraGrubInstallArgs = ["--disk-module=native"];
 	};
 	
