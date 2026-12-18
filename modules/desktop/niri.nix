@@ -13,7 +13,7 @@ in {
 		environment.etc."niri/config.kdl" = let
 			openTerminal = pkgs.writeNuScript "open-terminal" [] ''
 				let window = niri msg --json focused-window | from json
-				let working_directory = if $window.app_id == "Alacritty" {
+				let working_directory = if $window.app_id? == "Alacritty" {
 					$window.title | str replace -r ">.*" ""
 				} | default "~" | path expand
 				try {
