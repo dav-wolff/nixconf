@@ -42,6 +42,7 @@ in {
 		inherit (prev) callPackage;
 	in {
 		unindent = assert !(prev ? unindent); callPackage ./utils/unindent.nix {};
+		writeNuScript = assert !(prev ? writeNuScript); callPackage ./utils/writeNuScript.nix {};
 		wrapPackage = callPackage ./utils/wrap-package.nix {};
 	};
 	

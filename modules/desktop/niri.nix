@@ -10,8 +10,24 @@ in {
 			enable = true;
 			useNautilus = false;
 		};
-		environment.etc."niri/config.kdl" = {
-			source = pkgs.writeText "niri-config.kdl" (builtins.readFile ./niri.kdl);
+		environment.etc."niri/config.kdl" = let
+			openTerminal = pkgs.writeNuScript "open-terminal" [] ''
+				let window = niri msg --json focused-window | from json
+				let working_directory = if $window.app_id == "Alacritty" {
+					$window.title | str replace -r ">.*" ""
+				} | default "~" | path expand
+				try {
+					alacritty msg create-window --working-directory $working_directory
+				} catch {
+					alacritty --working-directory $working_directory
+				}
+			'';
+		in {
+			source = lib.pipe ./niri.kdl [
+				builtins.readFile
+				(builtins.replaceStrings ["@OPEN_TERMINAL@"] [(toString openTerminal)])
+				(pkgs.writeText "niri-config.kdl")
+			];
 			mode = "644";
 		};
 		
