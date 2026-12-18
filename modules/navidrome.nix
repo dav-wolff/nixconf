@@ -16,6 +16,11 @@ in {
 			subdomain = "music";
 			proxyPort = ports.navidrome;
 			
+			locations."/".extraConfig = ''
+				proxy_set_header Sec-Fetch-Site "";
+				proxy_set_header Referer "";
+			'';
+			
 			locations."= /auth/login" = {
 				extraConfig = ''
 					# need to use try_files instead of return so the auth request can run first
